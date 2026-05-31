@@ -19,6 +19,13 @@
       users.users.${username} = {
         initialPassword = ""; # or use hashedPassword
       };
+                  #allow boreal's users to own /mnt/data
+      systemd.services.fix-data-perms = {
+        wantedBy = [ "multi-user.target" ];
+        after = [ "zfs-mount.service" "data.mount" ];
+        serviceConfig.Type = "oneshot";
+        script = "chown -R ${username} /mnt/data && chmod -R 777 /mnt/data";
+      };
     };
     homeManager =
       { pkgs, ... }:
@@ -32,8 +39,5 @@
 
       };
 
-    # user can provide NixOS configurations
-    # to any host it is included on
-    # nixos = { pkgs, ... }: { };
   };
 }
