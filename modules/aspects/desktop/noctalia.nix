@@ -31,7 +31,6 @@
       
       programs.noctalia = {
         enable = true;
-        recommendedServices.enable = true;
         settings = builtins.fromJSON (builtins.readFile ./../../.config/noctalia.json);
 
       };

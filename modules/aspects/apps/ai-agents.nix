@@ -254,7 +254,7 @@ in
           env.GITHUB_PERSONAL_ACCESS_TOKEN = "\${GITHUB_TOKEN}"; # resolved from .env
         };
       };
-      extraPlugins = {};
+      #extraPlugins = {};
       settings.plugins.enabled = [];
 
       extraDependencyGroups = ["matrix"];

@@ -110,8 +110,8 @@
               repo = "monado";
         # here you need go to gitlab for this and find most suitable branch for your headset and replace string below
         # or remove whole package override
-        #          rev = "dev-wmr-HP-G2-tunnelled-controller";
-        #          hash = "sha256-bZBNYKJEegJgm/sDPYsxNCilu8s2ObCGcXAmfrgrmsQ=";
+                 rev = "dev-wmr-HP-G2-tunnelled-controller";
+                  hash = "sha256-bZBNYKJEegJgm/sDPYsxNCilu8s2ObCGcXAmfrgrmsQ=";
             };
 
             patches = [ ];
