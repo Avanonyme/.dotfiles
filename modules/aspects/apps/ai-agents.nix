@@ -234,30 +234,32 @@ in
   den.provides.avanonyme_agent = {
     #obsidian should come here when this is ready
     #includes = [den.provides.obsidian];
-    nixos.services.hermes-agent ={
-      #for platforms requiring oauth
-      authFile = config.sops.secrets."hermes/auth.json".path;
+    nixos={host,config,...}:{
+        services.hermes-agent ={
+          #for platforms requiring oauth
+          #authFile = config.sops.secrets."hermes/auth.json".path;
 
-      settings = {
-        display = { compact = false; personality = "kawaii"; };
-        memory = { memory_enabled = true; user_profile_enabled = true; };
-      };
-      # TODO: set up
-      mcpServers = {
-        filesystem = {
-          command = "npx";
-          args = [ "-y" "@modelcontextprotocol/server-filesystem" "/data/workspace" ];
-        };
-        github = {
-          command = "npx";
-          args = [ "-y" "@modelcontextprotocol/server-github" ];
-          env.GITHUB_PERSONAL_ACCESS_TOKEN = "\${GITHUB_TOKEN}"; # resolved from .env
-        };
-      };
-      #extraPlugins = {};
-      settings.plugins.enabled = [];
+          settings = {
+            display = { compact = false; personality = "kawaii"; };
+            memory = { memory_enabled = true; user_profile_enabled = true; };
+          };
+          # TODO: set up
+          mcpServers = {
+            filesystem = {
+              command = "npx";
+              args = [ "-y" "@modelcontextprotocol/server-filesystem" "/data/workspace" ];
+            };
+            github = {
+              command = "npx";
+              args = [ "-y" "@modelcontextprotocol/server-github" ];
+              env.GITHUB_PERSONAL_ACCESS_TOKEN = "\${GITHUB_TOKEN}"; # resolved from .env
+            };
+          };
+          #extraPlugins = {};
+          settings.plugins.enabled = [];
 
-      extraDependencyGroups = ["matrix"];
+          extraDependencyGroups = ["matrix"];
+      };
     };
   };
   den.provides.obsidian = {

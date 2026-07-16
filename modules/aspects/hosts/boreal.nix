@@ -7,7 +7,7 @@
           core.filemanager #nautilus filemanager and automount
           core.openssh #enable services.openssh
           networking.base
-          gpu.amd #subaspect amd of gpu.nix
+          gpu.amd 
           disk.boreal
           disk.gc
           networking.tailscale.client
