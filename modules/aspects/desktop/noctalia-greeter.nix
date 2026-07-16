@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ den,inputs, ... }: {
   # https://github.com/noctalia-dev/noctalia-greeter
   flake-file.inputs = {
     noctalia-greeter = {
