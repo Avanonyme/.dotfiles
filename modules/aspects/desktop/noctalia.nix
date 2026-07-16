@@ -5,9 +5,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  den.aspects.noctalia-desktop = {
+  den.aspects.desktop.noctalia = {
     includes = [
-      den.aspects.niri
+      den.aspects.desktop.niri
+      den.aspects.desktop.noctalia-greeter
       ];
 
     nixos = { host, pkgs, ... }: {
@@ -30,6 +31,7 @@
       
       programs.noctalia = {
         enable = true;
+        recommendedServices.enable = true;
         settings = builtins.fromJSON (builtins.readFile ./../../.config/noctalia.json);
 
       };

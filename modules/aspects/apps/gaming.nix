@@ -3,7 +3,7 @@
   # NAMED MODULE EXPORT
   # ─────────────────────────────────────────────────────────────────────────
 
- den.aspects.gaming = {
+ den.aspects.apps.gaming = {
 
     config.allowUnfree = true;
 

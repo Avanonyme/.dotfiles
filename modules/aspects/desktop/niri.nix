@@ -11,7 +11,7 @@
     };
   };
 
-  den.aspects.niri = {
+  den.aspects.desktop.niri = {
 
     nixos = { host, pkgs, lib, config, ...}: {
       imports = [inputs.niri.nixosModules.niri];
@@ -29,10 +29,6 @@
       services.displayManager.sessionPackages = [
         inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable
       ];
-
-      services.displayManager.gdm = {
-        enable = true;
-      }; 
 
       #XDG desktop Portal
       xdg.portal = {
@@ -74,7 +70,7 @@
     homeManager = {lib, pkgs, user, ... }: {
       #imports = [ inputs.niri.homeModules.niri ];
       #home.file.".config/niri/config.kdl".source = ./../../.config/config.kdl;
-      #programs.niri.cnnfig = ./../../.config/config.kdl;
+      #programs.niri.config = ./../../.config/config.kdl;
       #https://github.com/sodiboo/niri-flake/blob/main/docs.md#programsnirisettings
 
       #only nixos 

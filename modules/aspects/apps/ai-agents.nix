@@ -33,7 +33,7 @@ in
     };
   };
 
-  den.aspects.AI = {
+  den.aspects.apps.AI = {
     includes = [
       den.aspects.hermes
       den.provides.obsidian
